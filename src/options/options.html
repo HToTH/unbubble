@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unbubble X · 完整设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="layout">
+    <header class="topbar">
+      <div>
+        <h1>🫧 Unbubble 设置中心（X · 知乎）</h1>
+        <p class="sub">同时守护 X 与知乎，所有配置与浏览统计均保存在本地浏览器，不上传任何第三方服务器。</p>
+      </div>
+      <div class="top-actions">
+        <span id="save-status" class="status"></span>
+        <button type="button" class="btn secondary" id="btn-reset-defaults">恢复默认</button>
+        <button type="button" class="btn primary" id="btn-save">保存设置</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- 1. 切断算法投喂 -->
+      <section class="panel">
+        <h2>1. 切断算法投喂（净化 X 与知乎推荐）</h2>
+        <div class="check-group">
+          <label><input type="checkbox" id="fc-blockForYou" /> 禁用并自动跳过 X「For You」与知乎「推荐 / 热榜」</label>
+          <label><input type="checkbox" id="fc-hideTrending" /> 隐藏右侧热门趋势 / 推荐卡片</label>
+          <label><input type="checkbox" id="fc-hideWhoToFollow" /> 隐藏「推荐关注 / 相关推荐」</label>
+          <label><input type="checkbox" id="fc-hidePromoted" /> 隐藏信息流广告与推广内容</label>
+          <label><input type="checkbox" id="fc-hidePremiumUpsell" /> 隐藏 Premium / 盐选会员推销卡片</label>
+          <label><input type="checkbox" id="fc-hideExploreNav" /> 隐藏 X 左侧导航栏「探索 / Explore」入口</label>
+          <label><input type="checkbox" id="fc-hideEngagementMetrics" /> 视觉降噪：隐藏点赞 / 赞同 / 转发 / 浏览量数字</label>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="fc-landingMode">打开 x.com/home 时默认进入</label>
+            <select id="fc-landingMode">
+              <option value="following">Following（正在关注）</option>
+              <option value="list">直接跳转到下方指定 List</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fc-defaultListUrl">默认 List 链接（可选）</label>
+            <input type="url" id="fc-defaultListUrl" placeholder="https://x.com/i/lists/123456789" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 重复内容与热点复读机折叠 -->
+      <section class="panel">
+        <h2>2. 相似推文与热点复读机折叠（本地引擎）</h2>
+        <label class="inline-check"><input type="checkbox" id="dd-enabled" /> 启用本地重复信息自动折叠</label>
+        <div class="row-2">
+          <div class="field">
+            <label for="dd-maxPerTopic">同一热点话题最多连续看几条</label>
+            <input type="number" id="dd-maxPerTopic" min="1" max="20" />
+          </div>
+          <div class="field">
+            <label for="dd-maxSameLink">相同外链 / 相同引用推文上限</label>
+            <input type="number" id="dd-maxSameLink" min="1" max="10" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="dd-similarity">文本相似度折叠阈值：<strong id="dd-sim-label">42%</strong>（越低越严格）</label>
+          <input type="range" id="dd-similarity" min="0.25" max="0.75" step="0.01" />
+        </div>
+        <div class="field">
+          <label>屏蔽词 / 厌倦的话题（命中即折叠）</label>
+          <div class="add-row">
+            <input type="text" id="dd-new-keyword" placeholder="输入关键词，例如：暴涨、焦虑、某热点词…" />
+            <button type="button" class="btn secondary" id="btn-add-keyword">添加</button>
+          </div>
+          <div class="tag-list" id="dd-keyword-list"></div>
+        </div>
+      </section>
+
+      <!-- 3. 防无限刷与渐进变灰 -->
+      <section class="panel">
+        <h2>3. 防无限刷配额 & 专注时段</h2>
+        <label class="inline-check"><input type="checkbox" id="qt-enabled" /> 启用防无限刷配额与渐进变灰</label>
+        <div class="row-3">
+          <div class="field">
+            <label for="qt-dailyMinutes">每日时长上限（分钟）</label>
+            <input type="number" id="qt-dailyMinutes" min="5" max="300" />
+          </div>
+          <div class="field">
+            <label for="qt-dailyTweets">每日推文上限（条）</label>
+            <input type="number" id="qt-dailyTweets" min="10" max="1000" />
+          </div>
+          <div class="field">
+            <label for="qt-sessionTweets">单次打开上限（条）</label>
+            <input type="number" id="qt-sessionTweets" min="5" max="300" />
+          </div>
+        </div>
+        <div class="row-3">
+          <div class="field">
+            <label for="qt-grayStart">开始变灰进度（%）</label>
+            <input type="number" id="qt-grayStart" min="30" max="95" />
+          </div>
+          <div class="field">
+            <label for="qt-snoozeMin">临时加时（分钟）</label>
+            <input type="number" id="qt-snoozeMin" min="1" max="30" />
+          </div>
+          <div class="field">
+            <label for="qt-snoozeWait">加时前呼吸等待（秒）</label>
+            <input type="number" id="qt-snoozeWait" min="3" max="60" />
+          </div>
+        </div>
+        <div class="sub-box">
+          <label class="inline-check"><input type="checkbox" id="qt-focusEnabled" /> 开启专注免打扰时段（期间打开 X 自动提醒）</label>
+          <div class="row-3">
+            <div class="field">
+              <label for="qt-focusStart">开始时间</label>
+              <input type="time" id="qt-focusStart" />
+            </div>
+            <div class="field">
+              <label for="qt-focusEnd">结束时间</label>
+              <input type="time" id="qt-focusEnd" />
+            </div>
+            <div class="field checkbox-center">
+              <label><input type="checkbox" id="qt-focusWeekdays" /> 仅工作日（周一至周五）</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 破茧侧边栏（深度书单、RSS & 精选 Lists） -->
+      <section class="panel">
+        <h2>4. 深度书单与跨领域破茧阅读（替换热搜栏）</h2>
+        <label class="inline-check"><input type="checkbox" id="sr-showPanel" /> 在右侧栏显示「破茧仪表盘」</label>
+        <label class="inline-check"><input type="checkbox" id="sr-enableBooks" /> 当常看同一类型内容时，在右侧推荐深度阅读书籍（开启 AI 时由 AI 定制书单与思考题）</label>
+
+        <div class="sub-box">
+          <div class="box-head">
+            <strong>跨领域 RSS / Atom 订阅源</strong>
+            <button type="button" class="btn secondary small" id="btn-refresh-rss">立即拉取测试</button>
+          </div>
+          <div id="rss-list" class="item-list"></div>
+          <div class="add-grid-3">
+            <input type="text" id="rss-new-name" placeholder="名称（如：Aeon）" />
+            <input type="text" id="rss-new-cat" placeholder="领域（如：人文哲学）" />
+            <input type="url" id="rss-new-url" placeholder="RSS/Atom URL" />
+          </div>
+          <button type="button" class="btn secondary small" id="btn-add-rss" style="margin-top:8px">+ 添加 RSS 源</button>
+          <div id="rss-test-msg" class="hint"></div>
+        </div>
+
+        <div class="sub-box">
+          <div class="box-head"><strong>精选 X Lists 快捷入口</strong></div>
+          <div id="curated-lists" class="item-list"></div>
+          <div class="add-grid-2">
+            <input type="text" id="list-new-name" placeholder="列表名称（如：科学前沿）" />
+            <input type="url" id="list-new-url" placeholder="https://x.com/i/lists/..." />
+          </div>
+          <button type="button" class="btn secondary small" id="btn-add-list" style="margin-top:8px">+ 添加 List 入口</button>
+        </div>
+      </section>
+
+      <!-- 5. AI 混合增强模式 -->
+      <section class="panel">
+        <h2>5. AI 混合增强模式（可选，自带 Key / 本地 Ollama）</h2>
+        <p class="hint">开启后，将定期把你刚刷到的一批推文摘要交给你的大模型，识别“换皮洗稿”、总结被折叠的复读内容，并在侧边栏补充反方视角。</p>
+        <label class="inline-check"><input type="checkbox" id="ai-enabled" /> 启用 AI 语义去重与破茧视角提示</label>
+        <div class="row-2">
+          <div class="field">
+            <label for="ai-provider">模型服务商</label>
+            <select id="ai-provider">
+              <option value="openai">OpenAI / OpenAI 兼容接口（DeepSeek、OpenRouter 等）</option>
+              <option value="gemini">Google Gemini API</option>
+              <option value="ollama">本地 Ollama（完全免费、数据不出本机）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ai-model">模型名称</label>
+            <input type="text" id="ai-model" placeholder="gpt-4o-mini / gemini-2.0-flash / qwen2.5:7b" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="ai-baseUrl">API Base URL（Gemini 可留空）</label>
+            <input type="url" id="ai-baseUrl" placeholder="https://api.openai.com/v1" />
+          </div>
+          <div class="field">
+            <label for="ai-apiKey">API Key（本地 Ollama 可留空）</label>
+            <input type="password" id="ai-apiKey" placeholder="sk-... 或 AIza..." />
+          </div>
+        </div>
+        <div class="row-2" style="align-items:end">
+          <div class="field">
+            <label for="ai-batchSize">每累积多少条新推文分析一次</label>
+            <input type="number" id="ai-batchSize" min="4" max="20" />
+          </div>
+          <div class="field">
+            <button type="button" class="btn secondary" id="btn-test-ai">测试 AI 连接</button>
+            <span id="ai-test-result" class="hint" style="margin-left:10px"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 近 7 天信息饮食记录 -->
+      <section class="panel">
+        <h2>6. 近 7 天信息饮食与防沉迷记录</h2>
+        <div id="history-table" class="history-list"></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

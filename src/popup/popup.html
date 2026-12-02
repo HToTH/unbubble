@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unbubble X · 破茧助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="logo">🫧</span>
+        <div>
+          <h1>Unbubble</h1>
+          <p class="subtitle">X · 知乎 反信息茧房 · 防无限刷</p>
+        </div>
+      </div>
+      <label class="switch" title="总开关">
+        <input type="checkbox" id="master-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <span>今日信息饮食</span>
+        <span class="badge" id="diversity-badge">多样性 --/100</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-val" id="stat-time">0m</div>
+          <div class="stat-lbl" id="stat-time-limit">上限 25m</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="stat-viewed">0</div>
+          <div class="stat-lbl">已看内容</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val accent" id="stat-folded">0</div>
+          <div class="stat-lbl">已折叠重复</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val green" id="stat-foryou">0</div>
+          <div class="stat-lbl">拦截推荐</div>
+        </div>
+      </div>
+      <div class="diet-bar" id="diet-bar"></div>
+      <div class="diet-legend" id="diet-legend"></div>
+      <div class="warning hidden" id="bubble-warning"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><span>快捷开关</span></div>
+      <div class="toggle-list">
+        <label class="toggle-row">
+          <span>屏蔽「For You / 知乎推荐热榜」与侧边栏</span>
+          <input type="checkbox" id="toggle-foryou" />
+        </label>
+        <label class="toggle-row">
+          <span>自动折叠重复 / 热点复读内容</span>
+          <input type="checkbox" id="toggle-dedup" />
+        </label>
+        <label class="toggle-row">
+          <span>防无限刷配额 & 渐进变灰</span>
+          <input type="checkbox" id="toggle-quota" />
+        </label>
+        <label class="toggle-row">
+          <span>隐藏点赞 / 转发 / 浏览量数字</span>
+          <input type="checkbox" id="toggle-metrics" />
+        </label>
+        <label class="toggle-row">
+          <span>显示右侧「破茧与 RSS 面板」</span>
+          <input type="checkbox" id="toggle-sidebar" />
+        </label>
+        <label class="toggle-row">
+          <span>AI 语义去重与视角提示 <small id="ai-mode-hint" class="muted"></small></span>
+          <input type="checkbox" id="toggle-ai" />
+        </label>
+      </div>
+    </section>
+
+    <footer class="actions">
+      <button type="button" class="btn secondary" id="btn-reset-quota">重置今日配额</button>
+      <button type="button" class="btn primary" id="btn-open-options">完整设置与 RSS/AI</button>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

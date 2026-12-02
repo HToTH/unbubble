@@ -1,0 +1,10 @@
+{
+  "name": "x-unbubble",
+  "version": "0.1.0",
+  "description": "反信息茧房与防沉迷 X (Twitter) 浏览器插件，支持 Chrome 与 Firefox",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

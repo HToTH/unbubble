@@ -1,0 +1,612 @@
+/* Unbubble X - Early injected anti-cocoon & mindful browsing styles */
+
+:root {
+  --ub-bg: #141923;
+  --ub-card: #161c26;
+  --ub-border: rgba(148, 163, 184, 0.24);
+  --ub-text: #f1f5f9;
+  --ub-muted: #94a3b8;
+  --ub-accent: #38bdf8;
+  --ub-green: #34d399;
+  --ub-amber: #fbbf24;
+  --ub-red: #f87171;
+  --ub-grayscale: 0%;
+}
+
+/* Light theme detection (via JS class or X inline body style) */
+html.unbubble-light,
+body[style*="rgb(255, 255, 255)"] {
+  --ub-bg: #ffffff;
+  --ub-card: #f8fafc;
+  --ub-border: rgba(15, 23, 42, 0.14);
+  --ub-text: #0f172a;
+  --ub-muted: #64748b;
+  --ub-accent: #0284c7;
+}
+
+/* 1. Progressive Grayscale on main app root (X: #react-root, Zhihu: #root; keeps our overlay & sidebar crisp) */
+html.unbubble-enabled #react-root,
+html.unbubble-enabled.unbubble-site-zhihu #root {
+  filter: grayscale(var(--ub-grayscale));
+  transition: filter 1.2s ease;
+}
+
+/* 2. Early zero-flash recommendation suppression (X + Zhihu) */
+html.unbubble-enabled.unbubble-hide-trending [aria-label*="Timeline: Trending"],
+html.unbubble-enabled.unbubble-hide-trending [aria-label*="时间线：当前趋势"],
+html.unbubble-enabled.unbubble-hide-trending [aria-label*="タイムライン: トレンド"],
+html.unbubble-enabled.unbubble-hide-trending [data-unbubble-hide="trending"],
+html.unbubble-enabled.unbubble-hide-who [aria-label="Who to follow"],
+html.unbubble-enabled.unbubble-hide-who [aria-label="推荐关注"],
+html.unbubble-enabled.unbubble-hide-who [aria-label="おすすめユーザー"],
+html.unbubble-enabled.unbubble-hide-who [data-unbubble-hide="who-to-follow"],
+html.unbubble-enabled.unbubble-hide-premium [data-unbubble-hide="premium"],
+html.unbubble-enabled.unbubble-hide-explore a[data-testid="AppTabBar_Explore_Link"],
+html.unbubble-enabled.unbubble-site-zhihu .TopstoryItem--advertCard,
+html.unbubble-enabled.unbubble-site-zhihu .Pc-feedAd-container,
+html.unbubble-enabled.unbubble-site-zhihu .AdblockBanner,
+html.unbubble-enabled.unbubble-site-zhihu.unbubble-hide-premium .Pc-card,
+html.unbubble-enabled.unbubble-site-zhihu.unbubble-hide-premium .Banner-link {
+  display: none !important;
+}
+
+/* Disable / hide For You (X) & Recommend/Hot (Zhihu) tabs */
+html.unbubble-enabled.unbubble-block-foryou [data-unbubble-foryou="1"] {
+  display: none !important;
+}
+
+/* Hide promoted items */
+html.unbubble-enabled [data-unbubble-promoted="1"] {
+  display: none !important;
+}
+
+/* Optional: Hide vanity metrics (likes, retweets, replies, views, Zhihu vote counts) */
+html.unbubble-enabled.unbubble-hide-metrics article[data-testid="tweet"] [data-testid="reply"] span[data-testid="app-text-transition-container"],
+html.unbubble-enabled.unbubble-hide-metrics article[data-testid="tweet"] [data-testid="retweet"] span[data-testid="app-text-transition-container"],
+html.unbubble-enabled.unbubble-hide-metrics article[data-testid="tweet"] [data-testid="like"] span[data-testid="app-text-transition-container"],
+html.unbubble-enabled.unbubble-hide-metrics article[data-testid="tweet"] a[href*="/analytics"] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html.unbubble-enabled.unbubble-site-zhihu.unbubble-hide-metrics .VoteButton--up,
+html.unbubble-enabled.unbubble-site-zhihu.unbubble-hide-metrics .ContentItem-action {
+  font-size: 0 !important;
+}
+
+html.unbubble-enabled.unbubble-site-zhihu.unbubble-hide-metrics .VoteButton--up svg,
+html.unbubble-enabled.unbubble-site-zhihu.unbubble-hide-metrics .ContentItem-action svg {
+  font-size: 14px !important;
+}
+
+/* 3. Folded duplicate / repetitive item (hide item itself; pill lives as sibling above item) */
+html.unbubble-enabled [data-unbubble-folded="1"] {
+  display: none !important;
+}
+
+.unbubble-fold-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--ub-card);
+  border: 1px solid var(--ub-border);
+  color: var(--ub-muted);
+  font-size: 13px;
+  line-height: 1.4;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+}
+
+.unbubble-fold-pill.expanded {
+  margin-bottom: 0;
+  padding: 6px 12px;
+  font-size: 12px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  opacity: 0.85;
+}
+
+.unbubble-fold-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.unbubble-fold-badge {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.unbubble-fold-reason {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unbubble-fold-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.unbubble-btn-mini {
+  background: transparent;
+  color: var(--ub-accent);
+  border: 1px solid var(--ub-border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.unbubble-btn-mini:hover {
+  background: rgba(56, 189, 248, 0.15);
+}
+
+.unbubble-btn-mini.muted {
+  color: var(--ub-muted);
+}
+
+.unbubble-btn-mini.muted:hover {
+  color: var(--ub-red);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+/* 4. Sidebar Serendipity & Diet Panel (fixed & aligned to X sidebarColumn, immune to X scroll overlays) */
+.unbubble-sidebar-card {
+  position: fixed;
+  top: 64px;
+  z-index: 30;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--ub-card);
+  border: 1px solid var(--ub-border);
+  color: var(--ub-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  max-height: calc(100vh - 132px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  transition: opacity 0.15s ease;
+}
+
+.unbubble-sidebar-card.ub-yield {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.unbubble-sidebar-card.ub-collapsed .unbubble-sb-body {
+  display: none;
+}
+
+.unbubble-sidebar-card.ub-collapsed .unbubble-sb-header {
+  margin-bottom: 0;
+}
+
+.unbubble-sb-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.unbubble-sb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.unbubble-sb-title {
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.unbubble-score-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.16);
+  color: var(--ub-green);
+}
+
+.unbubble-score-pill.warn {
+  background: rgba(251, 191, 36, 0.18);
+  color: var(--ub-amber);
+}
+
+.unbubble-score-pill.danger {
+  background: rgba(248, 113, 113, 0.18);
+  color: var(--ub-red);
+}
+
+.unbubble-sb-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.unbubble-stat-box {
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.08);
+  text-align: center;
+}
+
+.unbubble-stat-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ub-text);
+}
+
+.unbubble-stat-lbl {
+  font-size: 11px;
+  color: var(--ub-muted);
+  margin-top: 2px;
+}
+
+.unbubble-diet-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(148, 163, 184, 0.15);
+  margin: 8px 0 6px 0;
+}
+
+.unbubble-diet-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ub-muted);
+  margin-bottom: 10px;
+}
+
+.unbubble-diet-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.unbubble-warning-box {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: var(--ub-amber);
+  font-size: 12px;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.unbubble-ai-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: var(--ub-text);
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.unbubble-ai-box strong {
+  color: var(--ub-accent);
+}
+
+.unbubble-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ub-muted);
+  margin: 12px 0 8px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--ub-border);
+}
+
+.unbubble-rss-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.unbubble-rss-item {
+  display: block;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid transparent;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.unbubble-rss-item:hover {
+  border-color: var(--ub-border);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.unbubble-rss-cat {
+  font-size: 10px;
+  color: var(--ub-accent);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.unbubble-rss-title {
+  font-size: 12.5px;
+  color: var(--ub-text);
+  line-height: 1.38;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Deep-reading Book Recommendation Cards */
+.unbubble-book-summary {
+  font-size: 11.5px;
+  color: var(--ub-muted);
+  margin: -2px 0 8px 0;
+  line-height: 1.45;
+}
+
+.unbubble-book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.unbubble-book-card {
+  display: block;
+  text-decoration: none;
+  padding: 10px 11px;
+  border-radius: 11px;
+  background: rgba(148, 163, 184, 0.07);
+  border: 1px solid var(--ub-border);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.unbubble-book-card:hover {
+  border-color: var(--ub-accent);
+  background: rgba(56, 189, 248, 0.09);
+}
+
+.unbubble-book-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.unbubble-book-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ub-text);
+  line-height: 1.35;
+}
+
+.unbubble-book-angle {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--ub-accent);
+}
+
+.unbubble-book-angle.cross {
+  background: rgba(52, 211, 153, 0.16);
+  color: var(--ub-green);
+}
+
+.unbubble-book-author {
+  font-size: 11px;
+  color: var(--ub-muted);
+  margin-bottom: 5px;
+}
+
+.unbubble-book-reason {
+  font-size: 12px;
+  color: var(--ub-text);
+  line-height: 1.42;
+  opacity: 0.9;
+}
+
+.unbubble-book-question {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--ub-border);
+  font-size: 11.5px;
+  color: var(--ub-accent);
+  line-height: 1.4;
+}
+
+.unbubble-list-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.unbubble-list-chip {
+  font-size: 12px;
+  color: var(--ub-text);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ub-border);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.unbubble-list-chip:hover {
+  border-color: var(--ub-accent);
+  color: var(--ub-accent);
+}
+
+/* 5. Floating Quota Capsule (bottom-right) */
+.unbubble-capsule {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 99990;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--ub-bg);
+  border: 1px solid var(--ub-border);
+  color: var(--ub-text);
+  font-size: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+.unbubble-capsule-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ub-green);
+}
+
+.unbubble-capsule-dot.warn {
+  background: var(--ub-amber);
+}
+
+.unbubble-capsule-dot.danger {
+  background: var(--ub-red);
+}
+
+/* 6. Mindful Pause Lock Overlay */
+.unbubble-lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483640;
+  background: rgba(10, 14, 22, 0.88);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f8fafc;
+}
+
+.unbubble-lock-card {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 20px;
+  background: #141923;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  padding: 28px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.unbubble-lock-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.unbubble-lock-sub {
+  font-size: 14px;
+  color: #94a3b8;
+  margin: 0 0 20px 0;
+  line-height: 1.5;
+}
+
+.unbubble-lock-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.unbubble-lock-metric {
+  background: rgba(148, 163, 184, 0.08);
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.unbubble-lock-metric strong {
+  display: block;
+  font-size: 20px;
+  color: #38bdf8;
+}
+
+.unbubble-lock-metric span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.unbubble-lock-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.unbubble-btn-primary {
+  flex: 1;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: none;
+  background: #38bdf8;
+  color: #082f49;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.unbubble-btn-secondary {
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.unbubble-btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.unbubble-toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483645;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
